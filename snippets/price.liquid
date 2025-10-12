@@ -5,7 +5,7 @@
   - product: {Object} Product Liquid object (optional)
   - placeholder: {Boolean} Renders a placeholder price (optional)
   - use_variant: {Boolean} Renders selected or first variant price instead of overall product pricing (optional)
-  - show_badges: {Boolean} Renders 'Sale' and 'Sold Out' tags if the product matches the condition (optional)
+  - show_badges: {Boolean} Renders 'Sale', 'Sold Out', 'Low Stock', 'New', 'Exclusive', and 'Best Seller' tags if the product matches the condition (optional)
   - price_class: {String} Adds a price class to the price element (optional)
   - show_compare_at_price: {Boolean} Renders the compare at price if the product matches the condition (optional)
 
@@ -109,17 +109,58 @@
         </span>
       </div>
       {%- if product.selected_or_first_available_variant.unit_price_measurement -%}
-        {% render 'unit-price', price: product.selected_or_first_available_variant.unit_price, measurement: product.selected_or_first_available_variant.unit_price_measurement %}
+        {% render 'unit-price',
+          price: product.selected_or_first_available_variant.unit_price,
+          measurement: product.selected_or_first_available_variant.unit_price_measurement
+        %}
       {%- endif -%}
     </div>
     {%- if show_badges -%}
-      <span class="badge price__badge-sale color-{{ settings.sale_badge_color_scheme }}">
-        {{ 'products.product.on_sale' | t }}
+      <span
+        class="badge price__badge-sale"
+        style="background: {{ settings.badges_background_color__sale }}; color: {{ settings.badges_text_color__sale }};"
+      >
+        {%- if settings.badges_text__sale != blank -%}
+          {{ settings.badges_text__sale }}
+        {%- else -%}
+          {{ 'products.product.on_sale' | t }}
+        {%- endif -%}
       </span>
 
-      <span class="badge price__badge-sold-out color-{{ settings.sold_out_badge_color_scheme }}">
-        {{ 'products.product.sold_out' | t }}
+      <span
+        class="badge price__badge-sold-out"
+        style="background: {{ settings.badges_background_color__sold_out }}; color: {{ settings.badges_text_color__sold_out }};"
+      >
+        {%- if settings.badges_text__sold_out != blank -%}
+          {{ settings.badges_text__sold_out }}
+        {%- else -%}
+          {{ 'products.product.sold_out' | t }}
+        {%- endif -%}
       </span>
+
+      {% assign current_variant = product.selected_or_first_available_variant %}
+
+      {% if current_variant.metafields.custom.display_custom_badge %}
+        <span
+          class="badge price__badge-custom"
+          style="background: {{ settings.badges_background_color__custom | default: '#000' }}; color: {{ settings.badges_text_color__custom | default: '#FFF' }};"
+        >
+          {%- if settings.badges_text__custom != blank -%}
+            {{ settings.badges_text__custom }}
+          {%- else -%}
+            {{ 'products.product.custom' | t }}
+          {%- endif -%}
+        </span>
+      {% endif %}
+
+      {% if current_variant.metafields.custom.badge_text %}
+        <span
+          class="badge price__badge-custom"
+          style="background: {{ current_variant.metafields.custom.badge_color | default: '#000' }}; color: {{ current_variant.metafields.custom.badge_text_color | default: '#FFF' }};"
+        >
+          {{ current_variant.metafields.custom.badge_text }}
+        </span>
+      {% endif %}
     {%- endif -%}
   </div>
 {% endunless %}

@@ -103,11 +103,29 @@
           },
           "label": "Position on cards"
         },
-        "sale_badge_color_scheme": {
-          "label": "Sale badge color scheme"
+        "badge_custom_text": {
+          "label": "Badge text"
         },
-        "sold_out_badge_color_scheme": {
-          "label": "Sold out badge color scheme"
+        "badge_background_color": {
+          "label": "Background color"
+        },
+        "badge_text_color": {
+          "label": "Text color"
+        },
+        "header__sale": {
+          "content": "Sale Badge"
+        },
+        "paragraph__sale": {
+          "content": "If a badge image is uploaded, it will be displayed by default."
+        },
+        "image__badge": {
+          "label": "Upload image"
+        },
+        "header__sold_out": {
+          "content": "Sold Out Badge"
+        },
+        "header__custom": {
+          "content": "Custom Badge"
         }
       }
     },

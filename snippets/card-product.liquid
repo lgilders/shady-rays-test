@@ -125,19 +125,56 @@
             </h3>
           </div>
           <div class="card__badge {{ settings.badge_position }}">
+            {% assign current_variant = card_product.selected_or_first_available_variant %}
             {%- if card_product.available == false -%}
               <span
                 id="NoMediaStandardBadge-{{ section_id }}-{{ card_product.id }}"
-                class="badge badge--bottom-left color-{{ settings.sold_out_badge_color_scheme }}"
+                class="badge badge--bottom-left"
+                style="background: {{ settings.badges_background_color__sold_out }}; color: {{ settings.badges_text_color__sold_out }};"
               >
-                {{- 'products.product.sold_out' | t -}}
+                {%- if settings.badges_text__sold_out != blank -%}
+                  {{ settings.badges_text__sold_out }}
+                {%- else -%}
+                  {{ 'products.product.sold_out' | t }}
+                {%- endif -%}
               </span>
             {%- elsif card_product.compare_at_price > card_product.price and card_product.available -%}
               <span
                 id="NoMediaStandardBadge-{{ section_id }}-{{ card_product.id }}"
-                class="badge badge--bottom-left color-{{ settings.sale_badge_color_scheme }}"
+                class="{% if settings.badges_image__sale != blank %} badge--image {% else %} badge {% endif %} badge--bottom-left"
+                {% if settings.badges_image__sale != blank %}
+                  style="background: transparent; color: transparent;"
+                {% else %}
+                  style="background: {{ settings.badges_background_color__sale }}; color: {{ settings.badges_text_color__sale }};"
+                {% endif %}
               >
-                {{- 'products.product.on_sale' | t -}}
+                {%- if settings.badges_image__sale != blank -%}
+                  <img width="70px" height="100%" src="{{ settings.badges_image__sale | image_url: height: 100 }}">
+                {%- elsif settings.badges_text__sale != blank -%}
+                  {{ settings.badges_text__sale }}
+                {%- else -%}
+                  {{ 'products.product.on_sale' | t }}
+                {%- endif -%}
+              </span>
+            {%- elsif current_variant.metafields.custom.badge_text -%}
+              <span
+                id="Badge-{{ section_id }}-{{ card_product.id }}"
+                class="badge badge--bottom-left"
+                style="background: {{ current_variant.metafields.custom.badge_color | default: '#000' }}; color: {{ current_variant.metafields.custom.badge_text_color | default: '#FFF' }};"
+              >
+                {{ current_variant.metafields.custom.badge_text }}
+              </span>
+            {%- elsif current_variant.metafields.custom.display_custom_badge -%}
+              <span
+                id="Badge-{{ section_id }}-{{ card_product.id }}"
+                class="badge badge--bottom-left"
+                style="background: {{ settings.badges_background_color__custom | default: '#000' }}; color: {{ settings.badges_text_color__custom | default: '#FFF' }};"
+              >
+                {%- if settings.badges_text__custom != blank -%}
+                  {{ settings.badges_text__custom }}
+                {%- else -%}
+                  {{ 'products.product.custom' | t }}
+                {%- endif -%}
               </span>
             {%- endif -%}
           </div>
@@ -549,19 +586,56 @@
           {% endif %}
         {% endif %}
         <div class="card__badge {{ settings.badge_position }}">
+          {% assign current_variant = card_product.selected_or_first_available_variant %}
           {%- if card_product.available == false -%}
             <span
               id="Badge-{{ section_id }}-{{ card_product.id }}"
-              class="badge badge--bottom-left color-{{ settings.sold_out_badge_color_scheme }}"
+              class="badge badge--bottom-left"
+              style="background: {{ settings.badges_background_color__sold_out }}; color: {{ settings.badges_text_color__sold_out }};"
             >
-              {{- 'products.product.sold_out' | t -}}
+              {%- if settings.badges_text__sold_out != blank -%}
+                {{ settings.badges_text__sold_out }}
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
             </span>
           {%- elsif card_product.compare_at_price > card_product.price and card_product.available -%}
             <span
               id="Badge-{{ section_id }}-{{ card_product.id }}"
-              class="badge badge--bottom-left color-{{ settings.sale_badge_color_scheme }}"
+              class="{% if settings.badges_image__sale != blank %} badge--image {% else %} badge {% endif %} badge--bottom-left"
+              {% if settings.badges_image__sale != blank %}
+                style="background: transparent; color: transparent;"
+              {% else %}
+                style="background: {{ settings.badges_background_color__sale }}; color: {{ settings.badges_text_color__sale }};"
+              {% endif %}
             >
-              {{- 'products.product.on_sale' | t -}}
+              {%- if settings.badges_image__sale != blank -%}
+                <img width="70px" height="100%" src="{{ settings.badges_image__sale | image_url: height: 100 }}">
+              {%- elsif settings.badges_text__sale != blank -%}
+                {{ settings.badges_text__sale }}
+              {%- else -%}
+                {{ 'products.product.on_sale' | t }}
+              {%- endif -%}
+            </span>
+          {%- elsif current_variant.metafields.custom.badge_text -%}
+            <span
+              id="Badge-{{ section_id }}-{{ card_product.id }}"
+              class="badge badge--bottom-left"
+              style="background: {{ current_variant.metafields.custom.badge_color | default: '#000' }}; color: {{ current_variant.metafields.custom.badge_text_color | default: '#FFF' }};"
+            >
+              {{ current_variant.metafields.custom.badge_text }}
+            </span>
+          {%- elsif current_variant.metafields.custom.display_custom_badge -%}
+            <span
+              id="Badge-{{ section_id }}-{{ card_product.id }}"
+              class="badge badge--bottom-left"
+              style="background: {{ settings.badges_background_color__custom | default: '#000' }}; color: {{ settings.badges_text_color__custom | default: '#FFF' }};"
+            >
+              {%- if settings.badges_text__custom != blank -%}
+                {{ settings.badges_text__custom }}
+              {%- else -%}
+                {{ 'products.product.custom' | t }}
+              {%- endif -%}
             </span>
           {%- endif -%}
         </div>

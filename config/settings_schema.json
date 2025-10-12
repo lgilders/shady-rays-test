@@ -1253,16 +1253,76 @@
         "default": 40
       },
       {
-        "type": "color_scheme",
-        "id": "sale_badge_color_scheme",
-        "label": "t:settings_schema.badges.settings.sale_badge_color_scheme.label",
-        "default": "scheme-5"
+        "type": "header",
+        "content": "t:settings_schema.badges.settings.header__sale.content"
       },
       {
-        "type": "color_scheme",
-        "id": "sold_out_badge_color_scheme",
-        "label": "t:settings_schema.badges.settings.sold_out_badge_color_scheme.label",
-        "default": "scheme-3"
+        "type": "text",
+        "id": "badges_text__sale",
+        "label": "t:settings_schema.badges.settings.badge_custom_text.label"
+      },
+      {
+        "type": "color",
+        "id": "badges_background_color__sale",
+        "label": "t:settings_schema.badges.settings.badge_background_color.label",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "badges_text_color__sale",
+        "label": "t:settings_schema.badges.settings.badge_text_color.label",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "paragraph",
+        "content": "t:settings_schema.badges.settings.paragraph__sale.content"
+      },
+      {
+        "type": "image_picker",
+        "id": "badges_image__sale",
+        "label": "t:settings_schema.badges.settings.image__badge.label"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.badges.settings.header__sold_out.content"
+      },
+      {
+        "type": "text",
+        "id": "badges_text__sold_out",
+        "label": "t:settings_schema.badges.settings.badge_custom_text.label"
+      },
+      {
+        "type": "color",
+        "id": "badges_background_color__sold_out",
+        "label": "t:settings_schema.badges.settings.badge_background_color.label",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "badges_text_color__sold_out",
+        "label": "t:settings_schema.badges.settings.badge_text_color.label",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.badges.settings.header__custom.content"
+      },
+      {
+        "type": "text",
+        "id": "badges_text__custom",
+        "label": "t:settings_schema.badges.settings.badge_custom_text.label"
+      },
+      {
+        "type": "color",
+        "id": "badges_background_color__custom",
+        "label": "t:settings_schema.badges.settings.badge_background_color.label",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "badges_text_color__custom",
+        "label": "t:settings_schema.badges.settings.badge_text_color.label",
+        "default": "#FFFFFF"
       }
     ]
   },
